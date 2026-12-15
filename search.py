@@ -1,10 +1,15 @@
 import sys
 import psycopg
+import os
 from pgvector.psycopg import register_vector
 from sentence_transformers import SentenceTransformer
+from dotenv import load_dotenv
 
+load_dotenv()
 
-model = SentenceTransformer("intfloat/multilingual-e5-base")  
+DSN = os.environ["DATABASE_URL"]
+
+model = SentenceTransformer("intfloat/multilingual-e5-small")  
 
 
 def emb(input_text):

@@ -1,11 +1,15 @@
 import pathlib, re
 import psycopg
 from pgvector.psycopg import register_vector
+import os
+from dotenv import load_dotenv
 from sentence_transformers import SentenceTransformer
 
-VAULT = pathlib.Path("/home/user/Documents/Obsidian Vault")
+load_dotenv()
 
-model = SentenceTransformer("intfloat/multilingual-e5-base")  
+VAULT = pathlib.Path("/home/user/Documents/Obsidian Vault")
+DSN = os.environ["DATABASE_URL"]
+model = SentenceTransformer("intfloat/multilingual-e5-small")  
 
 def chunk_md(text, max_chars=1000):
     chunks = []
@@ -30,7 +34,7 @@ with psycopg.connect(DSN) as conn:
             id serial PRIMARY KEY,
             source text,
             content text,
-            embedding vector(768)
+            embedding vector(384)
         )""")
 
     for f in VAULT.rglob("*.md"):
