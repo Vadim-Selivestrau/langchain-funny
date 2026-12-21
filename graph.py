@@ -1,5 +1,5 @@
 from retriever import NotesRetriever
-from config import MODEL, THRESHOLD, NO_ANSWER
+from config import THRESHOLD, NO_ANSWER
 from langchain_core.documents import Document
 from langchain_core.output_parsers import StrOutputParser
 from langgraph.graph import StateGraph, START, END
@@ -37,8 +37,15 @@ def generate_answer(state: GraphState):
     return {"answer": answer, "sources": sources}
 
 
+def is_valid(state: GraphState):
+    if state["docs"][0].metadata["score"] < THRESHOLD:
+        return False
+    return True
 
 
+def no_answer(state: GraphState):
+    return {"answer": NO_ANSWER, "sources": ""}
+    
 
 
 if __name__ == '__main__':
@@ -51,11 +58,20 @@ if __name__ == '__main__':
     
     graph.add_node("add_docs", add_docs)
     graph.add_node("generate_answer", generate_answer)
+    graph.add_node("no_answer", no_answer)
 
 
     graph.add_edge(START, "add_docs")
-    graph.add_edge("add_docs", "generate_answer")
+    graph.add_conditional_edges(
+        "add_docs", 
+        is_valid,
+        {
+            True: "generate_answer",
+            False: "no_answer"
+        }
+    )
     graph.add_edge("generate_answer", END)
+    graph.add_edge("no_answer", END)
     
     app = graph.compile()
     
