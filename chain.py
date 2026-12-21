@@ -3,12 +3,12 @@ from retriever import NotesRetriever
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_ollama.chat_models import ChatOllama
 from langchain_core.output_parsers import StrOutputParser
+from config import MODEL, THRESHOLD, NO_ANSWER
 
 
-THRESHOLD = 0.845
-NO_ANSWER = "в заметках ничего не нашлось"
+
 llm = ChatOllama(
-    model="qwen2.5:1.5b", 
+    model=MODEL, 
     temperature=0.2,
     num_predict=500,
     num_ctx=4000,

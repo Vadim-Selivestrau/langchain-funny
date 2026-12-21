@@ -2,11 +2,9 @@ from ollama import chat
 from ollama import ChatResponse
 from search import search
 import argparse
+from config import MODEL, THRESHOLD, NO_ANSWER
 
 
-MODEL = "qwen2.5:1.5b"
-THRESHOLD = 0.845
-NO_ANSWER = "в заметках ничего не нашлось"
 K = 3
 
 def build_context(rows):
