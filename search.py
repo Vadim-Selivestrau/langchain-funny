@@ -3,10 +3,10 @@ import psycopg
 import os
 from pgvector.psycopg import register_vector
 from sentence_transformers import SentenceTransformer
+from pathlib import Path
 from dotenv import load_dotenv
 
-load_dotenv()
-
+load_dotenv(Path(__file__).parent / ".env")
 DSN = os.environ["DATABASE_URL"]
 
 model = SentenceTransformer("intfloat/multilingual-e5-small")  

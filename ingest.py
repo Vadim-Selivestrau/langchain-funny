@@ -4,8 +4,10 @@ from pgvector.psycopg import register_vector
 import os
 from dotenv import load_dotenv
 from sentence_transformers import SentenceTransformer
+from pathlib import Path
 
-load_dotenv()
+load_dotenv(Path(__file__).parent / ".env")
+
 
 VAULT = pathlib.Path("/home/user/Documents/Obsidian Vault")
 DSN = os.environ["DATABASE_URL"]
